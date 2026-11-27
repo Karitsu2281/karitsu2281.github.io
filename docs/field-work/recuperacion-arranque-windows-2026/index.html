@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noai, noimageai">
+    <meta name="gptbot" content="noindex">
+    <meta name="googlebot" content="nosnippet">
+
+    <title>Recuperación de Datos y Arranque en Windows — Trabajos de Campo | Karitsu2281</title>
+    <meta name="description" content="Rescate de datos con Hiren's Boot y Robocopy /XJ en un portátil que arrancaba directo en BIOS, seguido de reconstrucción del arranque de Windows con Diskpart, bcdboot y bcdedit.">
+
+    <link rel="stylesheet" href="../../../style.css">
+    <link rel="stylesheet" href="../field-work.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="../../../index.html" class="nav-logo"><i class="fa-solid fa-terminal"></i> Karitsu2281</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html#trabajos-de-campo">Trabajos de campo</a></li>
+                <li><a href="../../../index.html#proyectos">Proyectos</a></li>
+                <li><a href="../../../index.html#perfil">Perfil</a></li>
+                <li><a href="../../../index.html#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article class="article">
+            <a href="../../../index.html#trabajos-de-campo" class="back-link"><i class="fa-solid fa-chevron-left"></i> Volver a Trabajos de campo</a>
+
+            <header class="article-header">
+                <span class="badge"><i class="fa-solid fa-hard-drive"></i> Trabajo de Campo · Sistemas</span>
+                <h1>Recuperación de Datos y Reconstrucción de Arranque en Windows</h1>
+                <p class="meta">
+                    <span><i class="fa-regular fa-calendar"></i> Julio – Noviembre 2026</span>
+                    <span><i class="fa-solid fa-user-shield"></i> Cliente particular · Portátil de trabajo (anonimizado)</span>
+                    <span class="status-pill completed"><i class="fa-solid fa-check"></i> Completado</span>
+                </p>
+            </header>
+
+            <div class="article-body">
+
+                <div class="executive-summary">
+                    <p>
+                        <strong>Síntoma inicial:</strong> Portátil usado para trabajar el día anterior que pasó a arrancar directamente en la BIOS<br>
+                        <strong>Triaje inicial:</strong> Comprobación in situ en BIOS confirmando que el disco seguía siendo detectado<br>
+                        <strong>Rescate previo:</strong> Arranque con USB de <em>Hiren's Boot</em> y respaldo íntegro a disco externo con <code>Robocopy /XJ</code><br>
+                        <strong>Reparación:</strong> USB de instalación de Windows + <code>Diskpart</code> + <code>bcdboot</code> + <code>bcdedit</code>, arrancando a la primera con todos los datos intactos
+                    </p>
+                </div>
+
+                <div class="fact-grid">
+                    <div class="fact-card">
+                        <div class="fact-label">Triaje BIOS</div>
+                        <div class="fact-value">Disco Detectado<span class="fact-sub">Descartado fallo total de reconocimiento</span></div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-label">Copia Previa</div>
+                        <div class="fact-value">Robocopy /XJ<span class="fact-sub">Desde Hiren's Boot hacia disco externo</span></div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-label">Reparación Boot</div>
+                        <div class="fact-value">Diskpart + bcdboot<span class="fact-sub">Verificado con bcdedit desde USB Windows</span></div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-label">Resultado</div>
+                        <div class="fact-value">Arranque a la 1.ª<span class="fact-sub">Sistema operativo y datos críticos intactos</span></div>
+                    </div>
+                </div>
+
+                <section id="triaje">
+                    <h2><i class="fa-solid fa-stethoscope"></i> Triaje Inicial: Del Peor Escenario al Alivio</h2>
+                    <p>
+                        Un cliente contactó muy nervioso porque había estado trabajando con su portátil el día anterior con normalidad
+                        y, a la mañana siguiente, el equipo entraba directamente en la <strong>BIOS</strong> sin llegar a cargar Windows.
+                        La primera sospecha era el peor escenario posible: que la unidad de almacenamiento hubiera muerto y los datos
+                        fueran irrecuperables.
+                    </p>
+                    <p>
+                        Sin embargo, al reunirme con el cliente y realizar una comprobación rápida en la propia BIOS, confirmé que
+                        <strong>el disco duro sí era detectado</strong>. Esa señal cambiaba por completo el diagnóstico: el almacenamiento
+                        respondía y era viable rescatar la información crítica antes de intentar cualquier reparación.
+                    </p>
+                </section>
+
+                <section id="procedimiento">
+                    <h2><i class="fa-solid fa-list-ol"></i> Rescate con Robocopy y Reconstrucción del Arranque</h2>
+                    <p>
+                        Ya en el entorno de trabajo, lo primero fue arrancar el portátil con un <strong>USB de Hiren's Boot</strong> y
+                        extraer de inmediato todos los datos hacia una unidad externa usando <strong><code>Robocopy</code> con el flag <code>/XJ</code></strong>.
+                        Esta decisión venía de una lección aprendida en un caso anterior con otro cliente, donde el método de copia
+                        tradicional dio error al toparse con rutas muy largas; aunque entonces se logró conservar la información, usar
+                        <code>Robocopy /XJ</code> evitó tanto los límites clásicos de ruta como los bucles por puntos de unión (<em>junctions</em>).
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fase</th>
+                                <th>Herramienta / Comando</th>
+                                <th>Finalidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1. Triaje inicial</td>
+                                <td>Revisión de BIOS in situ</td>
+                                <td>Confirmar detección física del disco antes de intervenir</td>
+                            </tr>
+                            <tr>
+                                <td>2. Entorno de rescate</td>
+                                <td>USB de arranque <em>Hiren's Boot</em></td>
+                                <td>Acceder a los volúmenes sin escribir ni modificar el sistema dañado</td>
+                            </tr>
+                            <tr>
+                                <td>3. Respaldo íntegro</td>
+                                <td><code>Robocopy</code> con flag <code>/XJ</code> hacia disco externo</td>
+                                <td>Copiar los datos evitando errores por rutas largas o puntos de unión</td>
+                            </tr>
+                            <tr>
+                                <td>4. Asignación de partición</td>
+                                <td>USB de instalación de Windows + <code>Diskpart</code></td>
+                                <td>Identificar y asignar letra de unidad a la partición de arranque</td>
+                            </tr>
+                            <tr>
+                                <td>5. Reconstrucción y chequeo</td>
+                                <td><code>bcdboot</code> y <code>bcdedit</code></td>
+                                <td>Regenerar los archivos de arranque y verificar que las entradas quedaron creadas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        Tras verificar con <code>bcdedit</code> que el almacén de arranque estaba correctamente reconstruido, se reinició
+                        el portátil: <strong>Windows arrancó a la primera</strong> y todos los archivos de trabajo del cliente permanecían
+                        completamente intactos.
+                    </p>
+                </section>
+
+                <section id="moraleja">
+                    <h2><i class="fa-solid fa-graduation-cap"></i> Lección y Moraleja</h2>
+                    <div class="key-takeaway">
+                        <h3><i class="fa-solid fa-check-double"></i> Conclusiones de la intervención</h3>
+                        <ul>
+                            <li><strong>Respaldar antes de reparar:</strong> tener los datos a salvo en un disco externo mediante <code>Robocopy /XJ</code> permitió trabajar sobre el arranque sin riesgo de pérdida irreversible.</li>
+                            <li><strong>Aprender de intervenciones previas:</strong> sustituir la copia tradicional por <code>Robocopy /XJ</code> resolvió de antemano el problema de rutas largas vivido en un caso anterior.</li>
+                            <li><strong>Moraleja para cualquier usuario:</strong> mantener siempre una copia de seguridad en un disco externo o en la nube evita que un fallo repentino de arranque ponga en peligro información irremplazable.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <p class="privacy-note">
+                    <i class="fa-solid fa-user-secret"></i>
+                    Nota de privacidad: ficha anonimizada. No se incluyen el nombre del cliente, detalles del portátil ni información de los documentos rescatados.
+                </p>
+
+            </div>
+        </article>
+
+        <footer>
+            <p>Copyright &copy; 2026 Karitsu2281 — Hugo Flores Molina</p>
+            <p>
+                <a href="https://github.com/karitsu2281" target="_blank" rel="noopener noreferrer">GitHub</a>
+                &nbsp;·&nbsp;
+                <a href="https://www.linkedin.com/in/hugo-flores-molina-167247414" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </p>
+            <p class="footer-tag">
+                <i class="fa-solid fa-briefcase"></i> Trabajos de Campo — Portfolio de Ciberseguridad
+            </p>
+        </footer>
+    </div>
+
+</body>
+
+</html>

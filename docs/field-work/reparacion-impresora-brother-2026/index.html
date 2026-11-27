@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noai, noimageai">
+    <meta name="gptbot" content="noindex">
+    <meta name="googlebot" content="nosnippet">
+
+    <title>Reparación de Impresora Brother (Error 5B00 y Purga) — Trabajos de Campo | Karitsu2281</title>
+    <meta name="description" content="Resolución in situ de una impresora Brother de tanque de tinta: reset del error 5B00 desde modo servicio, purga de burbujas en los conductos de negro y naranja y recomendación preventiva de recambio.">
+
+    <link rel="stylesheet" href="../../../style.css">
+    <link rel="stylesheet" href="../field-work.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="../../../index.html" class="nav-logo"><i class="fa-solid fa-terminal"></i> Karitsu2281</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html#trabajos-de-campo">Trabajos de campo</a></li>
+                <li><a href="../../../index.html#proyectos">Proyectos</a></li>
+                <li><a href="../../../index.html#perfil">Perfil</a></li>
+                <li><a href="../../../index.html#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article class="article">
+            <a href="../../../index.html#trabajos-de-campo" class="back-link"><i class="fa-solid fa-chevron-left"></i> Volver a Trabajos de campo</a>
+
+            <header class="article-header">
+                <span class="badge"><i class="fa-solid fa-print"></i> Trabajo de Campo · Soporte Hardware</span>
+                <h1>Reparación de Impresora Brother: Error 5B00 y Purga del Sistema de Tinta</h1>
+                <p class="meta">
+                    <span><i class="fa-regular fa-calendar"></i> Julio – Noviembre 2026</span>
+                    <span><i class="fa-solid fa-user-shield"></i> Clienta particular · Asistencia in situ (anonimizada)</span>
+                    <span class="status-pill completed"><i class="fa-solid fa-check"></i> Completado</span>
+                </p>
+            </header>
+
+            <div class="article-body">
+
+                <div class="executive-summary">
+                    <p>
+                        <strong>Equipo afectado:</strong> Impresora Brother de tanque de tinta (modelo omitido)<br>
+                        <strong>Motivo inicial del aviso:</strong> Bloqueo por error de software <code>5B00</code> (límite de goma de absorción)<br>
+                        <strong>Segundo fallo detectado in situ:</strong> Ausencia de tinta negra y naranja al imprimir imagen por burbujas en los tubos<br>
+                        <strong>Resolución:</strong> Reset desde modo servicio, purga completa del circuito y recomendación preventiva de recambio físico
+                    </p>
+                </div>
+
+                <div class="fact-grid">
+                    <div class="fact-card">
+                        <div class="fact-label">Equipo</div>
+                        <div class="fact-value">Brother Tanque<span class="fact-sub">Sistema de depósitos recargables</span></div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-label">Código Inicial</div>
+                        <div class="fact-value">Error 5B00<span class="fact-sub">Aviso lógico de goma de absorción al límite</span></div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-label">Fallo Hallado</div>
+                        <div class="fact-value">Sin Negro / Naranja<span class="fact-sub">Burbujas de aire en los tubos de impresión</span></div>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-label">Resultado</div>
+                        <div class="fact-value">Operativa<span class="fact-sub">Impresión normal + aviso de recambio</span></div>
+                    </div>
+                </div>
+
+                <section id="aviso">
+                    <h2><i class="fa-solid fa-magnifying-glass"></i> Aviso Inicial y Diagnóstico del Error 5B00</h2>
+                    <p>
+                        Una clienta particular contactó porque su impresora Brother de tanque de tinta había quedado bloqueada mostrando
+                        el error <strong><code>5B00</code></strong>. Tras investigar el código, se comprobó que no correspondía a un daño
+                        físico irreversible, sino a un contador interno de software que avisa cuando la <strong>goma o almohadilla de
+                        absorción</strong> de tinta residual alcanza el límite configurado.
+                    </p>
+                    <p>
+                        Al acudir a su domicilio, se accedió al <strong>modo servicio</strong> de la impresora y se ejecutó el borrado
+                        del contador de error, desbloqueando el equipo sin incidencias.
+                    </p>
+                </section>
+
+                <section id="segundo-fallo">
+                    <h2><i class="fa-solid fa-screwdriver-wrench"></i> Segundo Fallo In Situ y Purga del Circuito</h2>
+                    <p>
+                        Al realizar una prueba real imprimiendo una imagen para validar la reparación, apareció un segundo problema del
+                        que no había aviso previo: aunque los depósitos tenían tinta, <strong>ni el negro ni el naranja salían en la impresión</strong>.
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Etapa</th>
+                                <th>Acción realizada</th>
+                                <th>Resultado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1. Desbloqueo lógico</td>
+                                <td>Acceso al modo servicio de la impresora Brother y borrado del error <code>5B00</code></td>
+                                <td>Equipo desbloqueado y listo para pruebas</td>
+                            </tr>
+                            <tr>
+                                <td>2. Detección de síntoma real</td>
+                                <td>Prueba de impresión de imagen tras el reset</td>
+                                <td>Se detecta ausencia total de tinta negra y naranja</td>
+                            </tr>
+                            <tr>
+                                <td>3. Investigación en campo</td>
+                                <td>Consulta de documentación técnica para el procedimiento de purga en modelos de tanque</td>
+                                <td>Identificación de burbujas en los tubos y combinación de purga</td>
+                            </tr>
+                            <tr>
+                                <td>4. Purga del sistema</td>
+                                <td>Aplicación sostenida de la combinación de mantenimiento para forzar la purga de los conductos</td>
+                                <td>Eliminación de las burbujas y recuperación de negro y naranja</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="cierre">
+                    <h2><i class="fa-solid fa-check-circle"></i> Cierre Responsable y Mantenimiento Preventivo</h2>
+                    <div class="key-takeaway">
+                        <h3><i class="fa-solid fa-lightbulb"></i> Criterio técnico aplicado</h3>
+                        <ul>
+                            <li><strong>Validar siempre con prueba real:</strong> desbloquear el error <code>5B00</code> no habría bastado si no se hubiera probado una imagen completa tras el reset, lo que permitió detectar a tiempo la falta de negro y naranja.</li>
+                            <li><strong>Resolución sin sustitución innecesaria:</strong> mediante el modo servicio y la purga del circuito se evitó descartar una impresora plenamente funcional.</li>
+                            <li><strong>Transparencia con la clienta:</strong> aunque el aviso quedó borrado y el equipo operativo, se le indicó expresamente que pida el recambio de la goma de absorción para instalarla físicamente en una próxima visita y evitar futuros desbordamientos de tinta residual.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <p class="privacy-note">
+                    <i class="fa-solid fa-user-secret"></i>
+                    Nota de privacidad: ficha anonimizada. Se omiten el nombre de la clienta, su domicilio y el modelo concreto del equipo.
+                </p>
+
+            </div>
+        </article>
+
+        <footer>
+            <p>Copyright &copy; 2026 Karitsu2281 — Hugo Flores Molina</p>
+            <p>
+                <a href="https://github.com/karitsu2281" target="_blank" rel="noopener noreferrer">GitHub</a>
+                &nbsp;·&nbsp;
+                <a href="https://www.linkedin.com/in/hugo-flores-molina-167247414" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </p>
+            <p class="footer-tag">
+                <i class="fa-solid fa-briefcase"></i> Trabajos de Campo — Portfolio de Ciberseguridad
+            </p>
+        </footer>
+    </div>
+
+</body>
+
+</html>
